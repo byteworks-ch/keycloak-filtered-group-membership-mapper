@@ -118,7 +118,7 @@ public class FilteredSAMLGroupMembershipMapper extends AbstractSAMLProtocolMappe
 
         boolean fullPath = useFullPath(mappingModel);
 
-        String regex = mappingModel.getConfig().get("exclude.pattern");
+        String regex = mappingModel.getConfig().get(CONF_EXCLUDE_PATTERN);
         final Pattern excludePattern = (regex == null || regex.isEmpty()) ? null : Pattern.compile(regex);
 
         final AtomicReference<AttributeType> singleAttributeType = new AtomicReference<>(null);
@@ -126,7 +126,7 @@ public class FilteredSAMLGroupMembershipMapper extends AbstractSAMLProtocolMappe
             String groupPath = ModelToRepresentation.buildGroupPath(group);
             String groupName;
 
-            if (!excludePattern.matcher(groupPath).find()) {
+            if (excludePattern == null || !excludePattern.matcher(groupPath).find()) {
                 if (fullPath) {
                     groupName = groupPath;
                 } else {

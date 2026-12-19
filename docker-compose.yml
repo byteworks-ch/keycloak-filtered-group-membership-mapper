@@ -1,0 +1,17 @@
+services:
+  keycloak:
+    container_name: filtered-group-membership-manager-keycloak
+    image: quay.io/keycloak/keycloak:26.8.3
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      DEBUG_PORT: '*:8787'
+      DEBUG: 'true'
+    command: ['start-dev', '--debug', '--import-realm']
+    ports:
+      - 8080:8080
+      - 8443:8443
+      - 8787:8787
+    volumes:
+    - ./target/filtered-group-membership-mapper.jar:/opt/keycloak/providers/filtered-group-membership-mapper.jar
+    - ./src/test/resources/:/opt/keycloak/data/import

@@ -12,7 +12,12 @@
 
     <properties>
         <java.version>17</java.version>
-        <keycloak.version>26.6.0</keycloak.version>
+        <!--
+            Minimum supported Keycloak version: we compile against the oldest
+            version we support so that no newer API is used by accident.
+            Test against the latest version (see docker-compose.yml).
+        -->
+        <keycloak.version>26.0.0</keycloak.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
